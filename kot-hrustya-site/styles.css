@@ -1,0 +1,3377 @@
+/* Сброс стилей и базовые настройки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Оптимизация производительности для мобильных */
+@media (max-width: 768px) {
+    * {
+        /* Отключаем анимации на слабых устройствах для лучшей производительности */
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    /* Включаем аппаратное ускорение только для критичных элементов */
+    .navbar,
+    .hero,
+    .gallery-card img {
+        will-change: transform;
+        transform: translateZ(0);
+        backface-visibility: hidden;
+    }
+}
+
+:root {
+    color-scheme: light;
+    --primary-color: #d97706;
+    --secondary-color: #b91c1c;
+    --accent-color: #fbbf24;
+    --text-color: #2a1b12;
+    --text-light: #7c4a2d;
+    --bg-color: #ffe4d1;
+    --bg-alt: #ffd4a8;
+    --bg-gradient: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #b91c1c 100%);
+    --border-color: #f5d0a1;
+    --shadow: 0 4px 6px -1px rgba(73, 30, 5, 0.1), 0 2px 4px -1px rgba(73, 30, 5, 0.06);
+    --shadow-lg: 0 20px 25px -5px rgba(73, 30, 5, 0.15), 0 10px 10px -5px rgba(73, 30, 5, 0.08);
+    --shadow-glow: 0 0 25px rgba(249, 115, 22, 0.4);
+    --gradient-1: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #b91c1c 100%);
+    --gradient-2: linear-gradient(135deg, #facc15 0%, #f97316 100%);
+    --gradient-3: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);
+}
+
+html {
+    color-scheme: light;
+    background: var(--bg-color);
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(249, 115, 22, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(249, 115, 22, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.02) 0%, transparent 50%);
+    background-size: 100% 100%;
+    background-attachment: fixed;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    overflow-x: hidden;
+    color-scheme: light;
+    position: relative;
+    background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(249, 115, 22, 0.01) 2px, rgba(249, 115, 22, 0.01) 4px);
+}
+
+/* Детализированные декоративные элементы */
+body::before {
+    content: '';
+    position: fixed;
+    top: 10%;
+    right: 5%;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, rgba(249, 115, 22, 0.05) 40%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+    animation: float 6s ease-in-out infinite;
+    pointer-events: none;
+    filter: blur(20px);
+    will-change: transform;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: 15%;
+    left: 3%;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.12) 0%, rgba(249, 115, 22, 0.04) 40%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+    animation: float 8s ease-in-out infinite;
+    animation-delay: 2s;
+    pointer-events: none;
+    filter: blur(15px);
+    will-change: transform;
+}
+
+/* Отключаем декоративные элементы на мобильных для производительности */
+@media (max-width: 768px) {
+    body::before,
+    body::after {
+        display: none;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+}
+
+/* Детализированные декоративные элементы */
+.decorative-orb {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.2) 0%, rgba(249, 115, 22, 0.05) 50%, transparent 100%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: orbFloat 5s ease-in-out infinite;
+    filter: blur(10px);
+}
+
+@keyframes orbFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-15px) scale(1.2);
+        opacity: 0.8;
+    }
+}
+
+/* Детализированные декоративные элементы для заголовков */
+
+@keyframes decorativeShape {
+    0%, 100% {
+        transform: translateY(-50%) rotate(0deg) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-50%) rotate(180deg) scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* Детализированный декоративный элемент для карточек */
+.content-card::after {
+    content: '';
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.3) 0%, rgba(249, 115, 22, 0.1) 50%, transparent 100%);
+    border-radius: 50% 0 50% 50%;
+    z-index: 1;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0.5;
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.2);
+}
+
+.content-card .corner-decoration {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: all 0.5s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.content-card:hover .corner-decoration {
+    opacity: 1;
+    transform: scale(1.5);
+}
+
+.content-card:hover::after {
+    opacity: 1;
+    transform: scale(1.3) rotate(45deg);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+}
+
+/* Детализированные декоративные элементы в футере */
+footer::after {
+    content: '';
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 4px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(249, 115, 22, 0.3) 20%, 
+        rgba(249, 115, 22, 0.5) 50%, 
+        rgba(249, 115, 22, 0.3) 80%, 
+        transparent 100%);
+    border-radius: 2px;
+    animation: footerLine 4s ease-in-out infinite;
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3);
+}
+
+footer .container::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: footerOrb 6s ease-in-out infinite;
+    filter: blur(10px);
+}
+
+@keyframes footerOrb {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateX(-50%) scale(1.3);
+        opacity: 0.8;
+    }
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(249, 115, 22, 0.2) 30%, 
+        rgba(249, 115, 22, 0.4) 50%, 
+        rgba(249, 115, 22, 0.2) 70%, 
+        transparent 100%);
+    border-radius: 1px;
+    animation: footerLine 4s ease-in-out infinite;
+    animation-delay: 0.5s;
+}
+
+@keyframes footerLine {
+    0%, 100% {
+        transform: translateX(-50%) scaleX(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateX(-50%) scaleX(1.2);
+        opacity: 1;
+    }
+}
+
+/* Детализированная декоративная иконка для навигации */
+.nav-brand a::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    background: var(--gradient-1);
+    border-radius: 50% 0 50% 50%;
+    vertical-align: middle;
+    animation: navIconBounce 2s ease-in-out infinite;
+    box-shadow: 0 2px 6px rgba(249, 115, 22, 0.3);
+    position: relative;
+}
+
+.nav-brand a::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 6px;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+@keyframes navIconBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-3px) rotate(10deg);
+    }
+}
+
+/* Детализированные декоративные элементы между секциями */
+.section::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 5%;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.2) 0%, rgba(249, 115, 22, 0.05) 50%, transparent 100%);
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.6;
+    animation: sectionDecorative 6s ease-in-out infinite;
+    filter: blur(8px);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
+}
+
+.section:nth-child(even)::before {
+    left: auto;
+    right: 5%;
+    border-radius: 0 50% 50% 50%;
+    animation-delay: 1s;
+}
+
+@keyframes sectionDecorative {
+    0%, 100% {
+        opacity: 0.6;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: translateY(10px) rotate(180deg) scale(1.1);
+    }
+}
+
+/* Детализированный декоративный элемент для кнопок */
+.btn-primary::after {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-left: 10px;
+    background: var(--gradient-1);
+    border-radius: 50%;
+    vertical-align: middle;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 2px 6px rgba(249, 115, 22, 0.3);
+    position: relative;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.btn-primary:hover::before {
+    opacity: 1;
+}
+
+.btn-primary::after::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+}
+
+.btn-primary:hover::after {
+    transform: scale(1.3) rotate(180deg);
+    box-shadow: 0 4px 10px rgba(249, 115, 22, 0.5);
+}
+
+/* Детализированный декоративный элемент для карточек инструментов */
+.tool-item::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    width: 35px;
+    height: 35px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.25) 0%, rgba(249, 115, 22, 0.1) 50%, transparent 100%);
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.7;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 3px 8px rgba(249, 115, 22, 0.2);
+}
+
+.tool-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--gradient-1);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+    border-radius: 16px 16px 0 0;
+}
+
+.tool-item:hover::before {
+    transform: scaleX(1);
+}
+
+.tool-item:hover::after {
+    opacity: 1;
+    transform: scale(1.4) rotate(-45deg);
+    box-shadow: 0 5px 15px rgba(249, 115, 22, 0.4);
+}
+
+/* Кошачья иконка для hero секции */
+.hero .cat-emoji-1 {
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.1) 40%, transparent 70%);
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.8;
+    z-index: 1;
+    animation: heroDecorative1 4s ease-in-out infinite;
+    pointer-events: none;
+    filter: blur(15px);
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.3);
+}
+
+.hero .cat-emoji-2 {
+    position: absolute;
+    top: 25%;
+    right: 12%;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.08) 40%, transparent 70%);
+    border-radius: 0 50% 50% 50%;
+    opacity: 0.7;
+    z-index: 1;
+    animation: heroDecorative2 5s ease-in-out infinite;
+    animation-delay: 1s;
+    pointer-events: none;
+    filter: blur(12px);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.25);
+}
+
+@keyframes heroDecorative1 {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(1.2) rotate(180deg);
+        opacity: 1;
+    }
+}
+
+@keyframes heroDecorative2 {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(1.15) rotate(-180deg);
+        opacity: 0.9;
+    }
+}
+
+/* Детализированные декоративные элементы для галереи */
+.gallery-section::before {
+    content: '';
+    position: absolute;
+    top: 60px;
+    left: 3%;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.2) 0%, rgba(249, 115, 22, 0.08) 50%, transparent 100%);
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.7;
+    animation: galleryDecorative1 5s ease-in-out infinite;
+    pointer-events: none;
+    filter: blur(10px);
+    box-shadow: 0 4px 16px rgba(249, 115, 22, 0.25);
+}
+
+.gallery-section::after {
+    content: '';
+    position: absolute;
+    top: 100px;
+    right: 3%;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.18) 0%, rgba(249, 115, 22, 0.06) 50%, transparent 100%);
+    border-radius: 0 50% 50% 50%;
+    opacity: 0.6;
+    animation: galleryDecorative2 6s ease-in-out infinite;
+    animation-delay: 2s;
+    pointer-events: none;
+    filter: blur(8px);
+    box-shadow: 0 3px 12px rgba(249, 115, 22, 0.2);
+}
+
+@keyframes galleryDecorative1 {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translateY(-15px) rotate(180deg) scale(1.2);
+        opacity: 0.9;
+    }
+}
+
+@keyframes galleryDecorative2 {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-12px) rotate(-180deg) scale(1.15);
+        opacity: 0.8;
+    }
+}
+
+/* Детализированные декоративные элементы для формы */
+.contact-form::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 30px;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.25) 0%, rgba(249, 115, 22, 0.1) 50%, transparent 100%);
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.8;
+    transform: rotate(-20deg);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    filter: blur(8px);
+}
+
+.contact-form::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.22) 0%, rgba(249, 115, 22, 0.08) 50%, transparent 100%);
+    border-radius: 0 50% 50% 50%;
+    opacity: 0.7;
+    transform: rotate(20deg);
+    box-shadow: 0 3px 10px rgba(249, 115, 22, 0.25);
+    filter: blur(7px);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+}
+
+.container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(180deg, transparent 0%, rgba(249, 115, 22, 0.08) 20%, rgba(249, 115, 22, 0.08) 80%, transparent 100%);
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, rgba(249, 115, 22, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.container:hover::before {
+    opacity: 1;
+}
+
+/* Навигация */
+.navbar {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 0 4px 24px rgba(249, 115, 22, 0.08), 0 2px 8px rgba(249, 115, 22, 0.05);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.2rem 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-bottom: 1px solid rgba(249, 115, 22, 0.1);
+}
+
+.navbar::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-1);
+    transition: width 0.6s ease;
+}
+
+.navbar.scrolled::before {
+    width: 100%;
+}
+
+.navbar.scrolled {
+    box-shadow: 0 8px 32px rgba(249, 115, 22, 0.12), 0 4px 12px rgba(249, 115, 22, 0.08);
+    padding: 0.8rem 0;
+    background: rgba(255, 255, 255, 0.99);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand a {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    letter-spacing: -0.5px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+}
+
+.nav-brand a::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    padding: 2px;
+    background: var(--gradient-1);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.nav-brand a:hover::before {
+    opacity: 0.3;
+}
+
+.nav-brand a:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.nav-menu a:hover {
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.nav-menu a::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -15px;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    background: var(--gradient-1);
+    border-radius: 50%;
+    opacity: 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 8px rgba(249, 115, 22, 0.4);
+}
+
+.nav-menu a:hover::before {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.3);
+    left: -12px;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: var(--gradient-1);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.4);
+}
+
+.nav-menu a::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 1px;
+    background: rgba(249, 115, 22, 0.3);
+    transition: width 0.3s ease 0.1s;
+}
+
+.nav-menu a.active {
+    color: var(--primary-color);
+}
+
+.nav-menu a.active::after {
+    width: 80%;
+}
+
+.nav-menu a:hover::after {
+    width: 80%;
+}
+
+.nav-menu a:hover::before {
+    width: 60%;
+}
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.nav-toggle span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+/* Главная секция */
+.hero {
+    background: var(--bg-gradient);
+    background-size: 200% 200%;
+    animation: gradientShift 15s ease infinite;
+    color: white;
+    padding: 180px 0 140px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    will-change: background-position;
+    background-image: 
+        var(--bg-gradient),
+        radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 70% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+    margin-top: 0;
+}
+
+/* Декоративные деревья */
+.tree-decoration {
+    position: absolute;
+    bottom: 0;
+    width: 200px;
+    height: 300px;
+    opacity: 1;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: screen;
+}
+
+.tree-left {
+    left: 5%;
+    animation: treeSway 8s ease-in-out infinite;
+}
+
+.tree-right {
+    right: 5%;
+    animation: treeSway 10s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+.tree-decoration::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 50px solid transparent;
+    border-right: 50px solid transparent;
+    border-bottom: 150px solid rgba(255, 255, 255, 0.8);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+}
+
+.tree-decoration::after {
+    content: '';
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-bottom: 130px solid rgba(255, 255, 255, 0.75);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4));
+}
+
+@keyframes treeSway {
+    0%, 100% {
+        transform: translateX(0) rotate(0deg);
+    }
+    25% {
+        transform: translateX(-5px) rotate(-1deg);
+    }
+    75% {
+        transform: translateX(5px) rotate(1deg);
+    }
+}
+
+/* Деревья в секциях */
+.section {
+    position: relative;
+}
+
+.section::before,
+.section::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.section:nth-child(odd)::before {
+    left: 2%;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 80px solid rgba(34, 139, 34, 0.6);
+    animation: treeSway 12s ease-in-out infinite;
+}
+
+.section:nth-child(even)::after {
+    right: 2%;
+    border-left: 25px solid transparent;
+    border-right: 25px solid transparent;
+    border-bottom: 70px solid rgba(46, 125, 50, 0.6);
+    animation: treeSway 14s ease-in-out infinite;
+    animation-delay: 0.5s;
+}
+
+.hero .hero-bg-pattern {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero .hero-bg-rotate {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero h1,
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.8s ease;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    letter-spacing: -1px;
+    position: relative;
+    z-index: 1;
+    color: #ffffff;
+}
+
+.hero p,
+.hero-subtitle {
+    font-size: 1.35rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+    animation: fadeInUp 0.8s ease 0.2s both;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #ffffff;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ffffff 0%, #fff8f0 100%);
+    color: var(--primary-color);
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.25), 0 2px 8px rgba(249, 115, 22, 0.15);
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(249, 115, 22, 0.2);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 32px rgba(249, 115, 22, 0.35), 0 4px 12px rgba(249, 115, 22, 0.25);
+    border-color: rgba(249, 115, 22, 0.4);
+    background: linear-gradient(135deg, #ffffff 0%, #fff4e6 100%);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+.btn-secondary:hover {
+    background-color: white;
+    color: var(--primary-color);
+}
+
+/* Секции */
+.section {
+    padding: 80px 0;
+    position: relative;
+    z-index: 1;
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(249, 115, 22, 0.02) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(249, 115, 22, 0.02) 0%, transparent 50%);
+    background-size: 100% 100%;
+}
+
+.section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.section-alt {
+    background-color: var(--bg-alt);
+    background-image: 
+        radial-gradient(circle at 15% 25%, rgba(249, 115, 22, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(249, 115, 22, 0.03) 0%, transparent 50%);
+    background-size: 100% 100%;
+}
+
+.section h2 {
+    font-size: 3rem;
+    margin-bottom: 3.5rem;
+    color: var(--text-color);
+    font-weight: 800;
+    text-align: center;
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    letter-spacing: -1.5px;
+    text-shadow: 0 2px 8px rgba(249, 115, 22, 0.1);
+}
+
+.section h2::before {
+    content: '';
+    position: absolute;
+    left: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background: var(--gradient-1);
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.6;
+    animation: decorativeShape 3s ease-in-out infinite;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+.section h2::after {
+    content: '';
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    background: var(--gradient-2);
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: decorativeShape 3s ease-in-out infinite;
+    animation-delay: 1.5s;
+    box-shadow: 0 3px 10px rgba(249, 115, 22, 0.25);
+}
+
+.section h2 .title-underline-main {
+    display: inline-block;
+    position: relative;
+    width: 100px;
+    height: 5px;
+    margin-left: 20px;
+    vertical-align: middle;
+}
+
+.title-underline-main::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 5px;
+    background: var(--gradient-1);
+    border-radius: 3px;
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3);
+    animation: linePulse 3s ease-in-out infinite;
+}
+
+.title-underline-main::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 2px;
+    background: rgba(249, 115, 22, 0.2);
+    border-radius: 2px;
+    animation: lineGlow 2s ease-in-out infinite;
+}
+
+@keyframes linePulse {
+    0%, 100% {
+        width: 100px;
+        opacity: 1;
+    }
+    50% {
+        width: 120px;
+        opacity: 0.8;
+    }
+}
+
+@keyframes lineGlow {
+    0%, 100% {
+        opacity: 0.2;
+        box-shadow: 0 0 5px rgba(249, 115, 22, 0.2);
+    }
+    50% {
+        opacity: 0.4;
+        box-shadow: 0 0 10px rgba(249, 115, 22, 0.4);
+    }
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--text-color);
+}
+
+/* О нас */
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about-text p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+/* Услуги */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.service-card {
+    background-color: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.service-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.service-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.service-description {
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* Контакты */
+.contact-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-form {
+    background: linear-gradient(135deg, #ffffff 0%, #fffaf5 100%);
+    padding: 3.5rem;
+    border-radius: 24px;
+    box-shadow: 0 16px 48px rgba(249, 115, 22, 0.15), 0 4px 16px rgba(249, 115, 22, 0.1);
+    border: 2px solid rgba(249, 115, 22, 0.15);
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.05), transparent);
+    transition: left 0.6s ease;
+}
+
+.contact-form:hover::before {
+    left: 100%;
+}
+
+.contact-form:hover {
+    box-shadow: 0 20px 60px rgba(249, 115, 22, 0.2), 0 8px 24px rgba(249, 115, 22, 0.15);
+    transform: translateY(-4px);
+    border-color: rgba(249, 115, 22, 0.25);
+}
+
+.contact-form::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-1);
+    border-radius: 24px 24px 0 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+    z-index: 1;
+}
+
+.contact-form:hover::after {
+    transform: scaleX(1);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.form-group label::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background: var(--gradient-1);
+    border-radius: 50%;
+    opacity: 0.6;
+    transition: all 0.3s ease;
+}
+
+.form-group:has(input:focus) label::before,
+.form-group:has(textarea:focus) label::before {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.3);
+    box-shadow: 0 0 8px rgba(249, 115, 22, 0.4);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: var(--bg-alt);
+    position: relative;
+}
+
+.form-group input::after,
+.form-group textarea::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus::after,
+.form-group textarea:focus::after {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.5);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(42, 27, 18, 0.4);
+    transition: color 0.3s ease;
+}
+
+.form-group input:focus::placeholder,
+.form-group textarea:focus::placeholder {
+    color: rgba(42, 27, 18, 0.2);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1), 0 4px 12px rgba(249, 115, 22, 0.15);
+    transform: translateY(-2px);
+    border-width: 3px;
+}
+
+.form-group input::before,
+.form-group textarea::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-1);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    border-radius: 10px 10px 0 0;
+}
+
+.form-group input:focus::before,
+.form-group textarea:focus::before {
+    transform: scaleX(1);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Футер */
+footer {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    color: white;
+    text-align: center;
+    padding: 3rem 0;
+    margin-top: 4rem;
+    position: relative;
+    overflow: hidden;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(249, 115, 22, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(249, 115, 22, 0.08) 0%, transparent 50%);
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gradient-1);
+    animation: footerGlow 3s ease-in-out infinite;
+    box-shadow: 0 2px 12px rgba(249, 115, 22, 0.5);
+}
+
+@keyframes footerGlow {
+    0%, 100% {
+        opacity: 0.6;
+        box-shadow: 0 2px 12px rgba(249, 115, 22, 0.5), 0 0 20px rgba(249, 115, 22, 0.3);
+    }
+    50% {
+        opacity: 1;
+        box-shadow: 0 2px 16px rgba(249, 115, 22, 0.7), 0 0 30px rgba(249, 115, 22, 0.5);
+    }
+}
+
+
+.footer {
+    background-color: var(--text-color);
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+/* Анимации */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    /* Отключаем тяжелые декоративные элементы для производительности */
+    .tree-decoration,
+    .chinese-lantern,
+    .hero-bg-pattern,
+    .hero-bg-rotate,
+    .cat-emoji-1,
+    .cat-emoji-2 {
+        display: none !important;
+    }
+    
+    .tree-left {
+        left: 0;
+    }
+    
+    .tree-right {
+        right: 0;
+    }
+    
+    .section::before,
+    .section::after {
+        display: none;
+    }
+    
+    /* Оптимизация изображений */
+    img {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+        max-width: 100%;
+        height: auto;
+        will-change: transform;
+        transform: translateZ(0);
+    }
+    
+    /* Оптимизация галереи */
+    .gallery-card img {
+        will-change: transform;
+        transform: translateZ(0);
+    }
+    
+    /* Упрощаем hover эффекты на мобильных */
+    .gallery-card:hover img {
+        transform: none !important;
+    }
+    
+    .btn-primary:hover {
+        transform: none !important;
+    }
+    
+    /* Упрощаем анимации */
+    * {
+        animation-duration: 0.3s !important;
+        transition-duration: 0.2s !important;
+    }
+    
+    /* Отключаем сложные эффекты */
+    .card-glow,
+    .hero-title::before,
+    .hero-title::after {
+        display: none;
+    }
+    
+    /* Оптимизация для touch устройств */
+    * {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: pan-y;
+    }
+    
+    /* Улучшаем производительность скролла */
+    body {
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: var(--bg-color);
+        width: 100%;
+        text-align: center;
+        transition: left 0.2s ease;
+        box-shadow: var(--shadow);
+        padding: 2rem 0;
+        will-change: left;
+        transform: translateZ(0);
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .nav-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .nav-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Дополнительные оптимизации для маленьких экранов */
+    * {
+        /* Полностью отключаем анимации на очень слабых устройствах */
+        animation: none !important;
+        transition: none !important;
+    }
+    
+    /* Исключения только для критичных элементов */
+    .nav-menu {
+        transition: left 0.2s ease !important;
+    }
+    
+    .hero {
+        padding: 80px 0;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .contact-form {
+        padding: 1.5rem;
+    }
+    
+    /* Упрощаем hover эффекты */
+    .gallery-card:hover img,
+    .btn-primary:hover {
+        transform: none !important;
+    }
+}
+
+/* Контент-карточки */
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+    position: relative;
+}
+
+.content-grid::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.3), transparent);
+    border-radius: 1px;
+    opacity: 0.4;
+}
+
+.content-card {
+    background: linear-gradient(135deg, #ffffff 0%, #fffaf5 100%);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(249, 115, 22, 0.12), 0 2px 8px rgba(249, 115, 22, 0.08);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: none;
+    will-change: transform;
+    backdrop-filter: blur(10px);
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(249, 115, 22, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(249, 115, 22, 0.02) 0%, transparent 50%);
+}
+
+.content-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-1);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+    z-index: 1;
+}
+
+.content-card:hover::before {
+    transform: scaleX(1);
+}
+
+.content-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.05) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.content-card:hover::after {
+    opacity: 1;
+}
+
+.content-card .card-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.content-card:hover .card-glow {
+    opacity: 1;
+}
+
+.content-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-1);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.content-card:hover::before {
+    transform: scaleX(1);
+}
+
+.content-card:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 24px 48px rgba(249, 115, 22, 0.2), 0 8px 16px rgba(249, 115, 22, 0.15);
+    border: none;
+    background: linear-gradient(135deg, #ffffff 0%, #fff8f0 100%);
+}
+
+.card-icon {
+    font-size: 4.5rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(0 6px 12px rgba(249, 115, 22, 0.2));
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+}
+
+.card-icon::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.content-card:hover .card-icon::before {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.5);
+}
+
+.content-card:hover .card-icon {
+    transform: scale(1.15) rotate(8deg);
+    filter: drop-shadow(0 8px 16px rgba(249, 115, 22, 0.3));
+}
+
+.content-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.content-card:hover h3 {
+    color: var(--text-color);
+}
+
+.content-card p {
+    color: var(--text-light);
+    line-height: 1.9;
+    text-align: left;
+    font-size: 1.05rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Список инструментов */
+.tools-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+    position: relative;
+}
+
+.tools-list::before {
+    content: '';
+    position: absolute;
+    top: -25px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.2), transparent);
+    opacity: 0.4;
+}
+
+.tool-item {
+    background: linear-gradient(135deg, #ffffff 0%, #fffaf5 100%);
+    padding: 2.2rem;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.1), 0 2px 6px rgba(249, 115, 22, 0.08);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-left: 6px solid var(--primary-color);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.tool-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: var(--gradient-1);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.5s ease;
+    z-index: 1;
+}
+
+.tool-item:hover::before {
+    transform: scaleY(1);
+}
+
+.tool-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.1) 0%, transparent 70%);
+    border-radius: 0 16px 0 50px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.tool-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background: linear-gradient(90deg, rgba(249, 115, 22, 0.05), transparent);
+    transition: width 0.4s ease;
+}
+
+.tool-item:hover::before {
+    width: 100%;
+}
+
+.tool-item:hover {
+    transform: translateX(12px) translateY(-5px);
+    box-shadow: 0 20px 40px rgba(249, 115, 22, 0.25), 0 8px 16px rgba(249, 115, 22, 0.15);
+    border-left-width: 8px;
+    background: linear-gradient(135deg, #ffffff 0%, #fff8f0 100%);
+}
+
+.tool-item:hover::after {
+    opacity: 1;
+}
+
+.tool-item h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.tool-item h3::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    background: var(--gradient-1);
+    border-radius: 50%;
+    opacity: 0.8;
+    box-shadow: 0 0 8px rgba(249, 115, 22, 0.4);
+    transition: all 0.3s ease;
+}
+
+.tool-item:hover h3::before {
+    transform: translateY(-50%) scale(1.5);
+    opacity: 1;
+}
+
+.tool-item p {
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* Преимущества */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+    position: relative;
+}
+
+.benefits-grid::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    border-radius: 1px;
+    opacity: 0.5;
+}
+
+.benefit-item {
+    background: var(--gradient-1);
+    color: white;
+    padding: 2.8rem;
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 36px rgba(249, 115, 22, 0.35), 0 4px 12px rgba(249, 115, 22, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.benefit-item::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: scale(0.5);
+}
+
+.benefit-item:hover::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.benefit-item::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    transition: transform 0.6s ease;
+    animation: benefitRotate 20s linear infinite;
+}
+
+@keyframes benefitRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.benefit-item:hover::before {
+    transform: scale(1.2);
+}
+
+.benefit-item:hover {
+    transform: scale(1.05) translateY(-8px);
+    box-shadow: 0 24px 48px rgba(249, 115, 22, 0.45), 0 8px 16px rgba(249, 115, 22, 0.3);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.benefit-item h3 {
+    font-size: 1.6rem;
+    margin-bottom: 1.2rem;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    letter-spacing: -0.3px;
+}
+
+.benefit-item p {
+    opacity: 0.95;
+    line-height: 1.6;
+}
+
+/* Галерея */
+.gallery-section .section-intro {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 2.5rem;
+    color: var(--text-light);
+    font-size: 1.1rem;
+    position: relative;
+    padding: 0 2rem;
+    line-height: 1.8;
+}
+
+.section-intro::before {
+    content: '';
+    position: absolute;
+    left: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.4) 0%, rgba(249, 115, 22, 0.1) 50%, transparent 100%);
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: sparkle 3s ease-in-out infinite;
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3);
+    filter: blur(4px);
+}
+
+.section-intro::after {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.35) 0%, rgba(249, 115, 22, 0.08) 50%, transparent 100%);
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: sparkle 3s ease-in-out infinite;
+    animation-delay: 1.5s;
+    box-shadow: 0 2px 6px rgba(249, 115, 22, 0.25);
+    filter: blur(3px);
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.5;
+        transform: translateY(-50%) scale(1);
+    }
+    50% {
+        opacity: 0.9;
+        transform: translateY(-50%) scale(1.3);
+    }
+}
+
+figure {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    position: relative;
+}
+
+.gallery-grid::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 3px;
+    background: var(--gradient-1);
+    border-radius: 2px;
+    opacity: 0.3;
+    animation: galleryLine 4s ease-in-out infinite;
+}
+
+@keyframes galleryLine {
+    0%, 100% {
+        width: 200px;
+        opacity: 0.3;
+    }
+    50% {
+        width: 300px;
+        opacity: 0.5;
+    }
+}
+
+.gallery-card {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(249, 115, 22, 0.15), 0 4px 12px rgba(249, 115, 22, 0.1);
+    background: white;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.gallery-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.05) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.gallery-card:hover::before {
+    opacity: 1;
+}
+
+.gallery-card::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 25px;
+    height: 25px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.4) 0%, rgba(249, 115, 22, 0.15) 50%, transparent 100%);
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 2;
+    pointer-events: none;
+    box-shadow: 0 3px 10px rgba(249, 115, 22, 0.3);
+    filter: blur(3px);
+}
+
+.gallery-card:hover::after {
+    opacity: 1;
+    transform: scale(1.5) rotate(360deg);
+    box-shadow: 0 5px 15px rgba(249, 115, 22, 0.5);
+}
+
+.gallery-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 28px 56px rgba(249, 115, 22, 0.3), 0 8px 16px rgba(249, 115, 22, 0.2);
+    border: none;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    filter: saturate(1.15) brightness(1.02);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    will-change: transform, filter;
+    border: none;
+    outline: none;
+    margin: 0;
+    padding: 0;
+    vertical-align: top;
+    line-height: 0;
+    font-size: 0;
+    position: relative;
+    box-shadow: none;
+}
+
+.gallery-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.05) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.gallery-card:hover::before {
+    opacity: 1;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.05);
+    filter: saturate(1.3) brightness(1.05);
+}
+
+.gallery-card figcaption {
+    padding: 1.4rem 1.8rem;
+    font-weight: 600;
+    color: var(--text-color);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, #fff8f0 100%);
+    margin: 0;
+    margin-top: 0;
+    border: none;
+    border-top: none;
+    outline: none;
+    display: block;
+    position: relative;
+    box-shadow: none;
+}
+
+.gallery-card figcaption::before {
+    display: none;
+}
+
+.gallery-card:hover figcaption::before {
+    display: none;
+}
+
+.gallery-card figcaption::after {
+    content: '';
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.gallery-card:hover figcaption::after {
+    opacity: 1;
+    transform: scale(1.3);
+}
+
+.gallery-card figcaption {
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+/* Принудительная светлая тема - переопределение для тёмной темы браузера */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: light;
+    }
+    
+    html {
+        color-scheme: light;
+        background-color: var(--bg-color);
+    }
+    
+    body {
+        color-scheme: light;
+        color: var(--text-color);
+        background-color: var(--bg-color);
+    }
+    
+    .section {
+        background-color: var(--bg-color);
+    }
+    
+    .section-alt {
+        background-color: var(--bg-alt);
+    }
+    
+    /* Убеждаемся, что все элементы остаются светлыми */
+    .navbar {
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--text-color);
+    }
+    
+    .content-card,
+    .tool-item,
+    .gallery-card,
+    .contact-form {
+        background: white;
+        color: var(--text-color);
+    }
+    
+    .gallery-card figcaption {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, #fff8f0 100%);
+        color: var(--text-color);
+        border: none;
+        border-top: none;
+    }
+    
+    footer {
+        background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        color: white;
+    }
+    
+    /* Деревья должны быть видны в тёмной теме */
+    .tree-decoration {
+        opacity: 1;
+    }
+    
+    .tree-decoration::before {
+        border-bottom-color: rgba(255, 255, 255, 0.9);
+        filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.7));
+    }
+    
+    .tree-decoration::after {
+        border-bottom-color: rgba(255, 255, 255, 0.85);
+        filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.6));
+    }
+    
+    .section::before {
+        border-bottom-color: rgba(34, 139, 34, 0.3);
+    }
+    
+    .section::after {
+        border-bottom-color: rgba(46, 125, 50, 0.3);
+    }
+}
+
+/* Адаптивность для новых элементов */
+@media (max-width: 768px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tools-list {
+        grid-template-columns: 1fr;
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-card {
+        padding: 1.5rem;
+    }
+
+    .gallery-card img {
+        height: 220px;
+    }
+}
+
+/* Дополнительные детализированные декоративные элементы */
+
+/* Декоративные точки для навигации */
+.nav-menu li::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 4px;
+    background: var(--gradient-1);
+    border-radius: 50%;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.nav-menu li:hover::before {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.5);
+}
+
+/* Декоративные элементы для заголовков секций */
+.section-intro {
+    position: relative;
+}
+
+.section-intro::before {
+    content: '';
+    position: absolute;
+    left: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 2px;
+    background: var(--gradient-1);
+    border-radius: 1px;
+    opacity: 0.4;
+    animation: introLine 3s ease-in-out infinite;
+}
+
+.section-intro::after {
+    content: '';
+    position: absolute;
+    right: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 2px;
+    background: var(--gradient-1);
+    border-radius: 1px;
+    opacity: 0.4;
+    animation: introLine 3s ease-in-out infinite;
+    animation-delay: 1.5s;
+}
+
+@keyframes introLine {
+    0%, 100% {
+        width: 30px;
+        opacity: 0.4;
+    }
+    50% {
+        width: 50px;
+        opacity: 0.7;
+    }
+}
+
+/* Декоративные элементы для карточек контента */
+.content-card .card-corner {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle at top right, rgba(249, 115, 22, 0.1) 0%, transparent 70%);
+    border-radius: 0 20px 0 50px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.content-card:hover .card-corner {
+    opacity: 1;
+}
+
+/* Декоративные элементы для галереи */
+.gallery-grid::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.3), transparent);
+    border-radius: 2px;
+    opacity: 0.5;
+}
+
+/* Декоративные элементы для футера */
+footer .container {
+    position: relative;
+}
+
+footer .container::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: footerOrb 6s ease-in-out infinite;
+    filter: blur(15px);
+}
+
+@keyframes footerOrb {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: translateX(-50%) scale(1.4);
+        opacity: 0.7;
+    }
+}
+
+/* Декоративные элементы для кнопок */
+.btn-primary {
+    position: relative;
+    overflow: visible;
+}
+
+.btn-primary .btn-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.2) 0%, transparent 70%);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.btn-primary:hover .btn-glow {
+    opacity: 1;
+}
+
+/* Декоративные элементы для списка инструментов */
+.tool-item {
+    position: relative;
+}
+
+.tool-item .tool-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.05) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tool-item:hover .tool-glow {
+    opacity: 1;
+}
+
+/* Детализированные китайские фонари в аниме-стиле */
+.chinese-lantern {
+    position: absolute;
+    width: 120px;
+    height: 160px;
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 16px rgba(220, 38, 38, 0.4));
+    animation: lanternSway 4s ease-in-out infinite;
+}
+
+.chinese-lantern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 25px;
+    background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+    border-radius: 10px 10px 5px 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+    z-index: 3;
+}
+
+.chinese-lantern::after {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 120px;
+    background: 
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3) 0%, transparent 50%),
+        linear-gradient(180deg, #dc2626 0%, #b91c1c 50%, #991b1b 100%);
+    border-radius: 50px 50px 45px 45px;
+    box-shadow: 
+        inset 0 4px 12px rgba(0, 0, 0, 0.2),
+        inset 0 -4px 12px rgba(255, 255, 255, 0.1),
+        0 0 20px rgba(220, 38, 38, 0.3);
+    z-index: 2;
+    position: relative;
+}
+
+/* Золотые иероглифы "福" на фонаре */
+.chinese-lantern .lantern-pattern {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 100px;
+    z-index: 3;
+    background-image: 
+        /* Иероглифы "福" в разных размерах и позициях - аниме стиль */
+        radial-gradient(circle at 20% 25%, rgba(251, 191, 36, 0.95) 3px, transparent 3px),
+        radial-gradient(circle at 80% 30%, rgba(251, 191, 36, 0.9) 2.5px, transparent 2.5px),
+        radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.95) 4px, transparent 4px),
+        radial-gradient(circle at 30% 70%, rgba(251, 191, 36, 0.85) 2.5px, transparent 2.5px),
+        radial-gradient(circle at 70% 75%, rgba(251, 191, 36, 0.9) 3px, transparent 3px),
+        /* Декоративные линии в аниме-стиле */
+        linear-gradient(45deg, transparent 47%, rgba(251, 191, 36, 0.7) 48%, rgba(251, 191, 36, 0.7) 52%, transparent 53%),
+        linear-gradient(-45deg, transparent 47%, rgba(251, 191, 36, 0.7) 48%, rgba(251, 191, 36, 0.7) 52%, transparent 53%),
+        linear-gradient(90deg, transparent 47%, rgba(251, 191, 36, 0.6) 48%, rgba(251, 191, 36, 0.6) 52%, transparent 53%),
+        linear-gradient(0deg, transparent 47%, rgba(251, 191, 36, 0.6) 48%, rgba(251, 191, 36, 0.6) 52%, transparent 53%);
+    background-size: 
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        25px 25px,
+        25px 25px,
+        25px 25px,
+        25px 25px;
+    background-position:
+        0 0,
+        0 0,
+        0 0,
+        0 0,
+        0 0,
+        10px 10px,
+        15px 15px,
+        20px 20px,
+        25px 25px;
+    opacity: 0.95;
+    filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.6));
+    animation: patternGlow 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Кисточка внизу фонаря */
+.chinese-lantern .lantern-tassel {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 50px;
+    background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+    border-radius: 6px;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.chinese-lantern .lantern-tassel::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 15px;
+    background: linear-gradient(180deg, #fef3c7 0%, #fde68a 50%, #fbbf24 100%);
+    border-radius: 10px 10px 5px 5px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.chinese-lantern .lantern-tassel::after {
+    content: '';
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 2px;
+    background: linear-gradient(90deg, #dc2626 0%, #fbbf24 50%, #dc2626 100%);
+    border-radius: 1px;
+}
+
+/* Декоративное кольцо под фонарем */
+.chinese-lantern .lantern-ring {
+    position: absolute;
+    bottom: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 8px;
+    background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+    border-radius: 4px;
+    z-index: 3;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.chinese-lantern .lantern-ring::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 92px;
+    height: 4px;
+    background: linear-gradient(90deg, #dc2626 0%, #fbbf24 20%, #dc2626 40%, #fbbf24 60%, #dc2626 80%, #fbbf24 100%);
+    border-radius: 2px;
+    opacity: 0.6;
+}
+
+/* Позиционирование фонарей */
+.lantern-1 {
+    top: 15%;
+    left: 8%;
+    animation-delay: 0s;
+}
+
+.lantern-2 {
+    top: 20%;
+    right: 10%;
+    animation-delay: 1.5s;
+    transform: scale(0.9);
+}
+
+.lantern-3 {
+    top: 60%;
+    left: 5%;
+    animation-delay: 3s;
+    transform: scale(0.85);
+}
+
+/* Анимация покачивания фонарей */
+@keyframes lanternSway {
+    0%, 100% {
+        transform: translateX(0) rotate(0deg);
+    }
+    25% {
+        transform: translateX(-8px) rotate(-2deg);
+    }
+    75% {
+        transform: translateX(8px) rotate(2deg);
+    }
+}
+
+.lantern-2 {
+    animation-name: lanternSwayReverse;
+}
+
+@keyframes lanternSwayReverse {
+    0%, 100% {
+        transform: translateX(0) rotate(0deg) scale(0.9);
+    }
+    25% {
+        transform: translateX(8px) rotate(2deg) scale(0.9);
+    }
+    75% {
+        transform: translateX(-8px) rotate(-2deg) scale(0.9);
+    }
+}
+
+.lantern-3 {
+    animation-name: lanternSwaySlow;
+}
+
+@keyframes lanternSwaySlow {
+    0%, 100% {
+        transform: translateX(0) rotate(0deg) scale(0.85);
+    }
+    33% {
+        transform: translateX(-6px) rotate(-1.5deg) scale(0.85);
+    }
+    66% {
+        transform: translateX(6px) rotate(1.5deg) scale(0.85);
+    }
+}
+
+/* Анимация свечения иероглифов */
+@keyframes patternGlow {
+    0%, 100% {
+        opacity: 0.9;
+        filter: drop-shadow(0 2px 4px rgba(251, 191, 36, 0.5));
+    }
+    50% {
+        opacity: 1;
+        filter: drop-shadow(0 4px 8px rgba(251, 191, 36, 0.8));
+    }
+}
+
+/* Эффект свечения фонаря */
+.chinese-lantern::after {
+    animation: lanternGlow 2s ease-in-out infinite;
+}
+
+@keyframes lanternGlow {
+    0%, 100% {
+        box-shadow: 
+            inset 0 4px 12px rgba(0, 0, 0, 0.2),
+            inset 0 -4px 12px rgba(255, 255, 255, 0.1),
+            0 0 20px rgba(220, 38, 38, 0.3),
+            0 0 30px rgba(220, 38, 38, 0.2);
+    }
+    50% {
+        box-shadow: 
+            inset 0 4px 12px rgba(0, 0, 0, 0.2),
+            inset 0 -4px 12px rgba(255, 255, 255, 0.15),
+            0 0 30px rgba(220, 38, 38, 0.5),
+            0 0 40px rgba(220, 38, 38, 0.3);
+    }
+}
+
+/* Фонари в секциях */
+.section .chinese-lantern {
+    width: 80px;
+    height: 110px;
+    top: 50px;
+    filter: drop-shadow(0 6px 12px rgba(220, 38, 38, 0.3));
+}
+
+.section .chinese-lantern::before {
+    width: 16px;
+    height: 20px;
+    border-radius: 8px 8px 4px 4px;
+}
+
+.section .chinese-lantern::after {
+    width: 70px;
+    height: 85px;
+    border-radius: 35px 35px 30px 30px;
+    top: 20px;
+}
+
+.section .chinese-lantern .lantern-pattern {
+    width: 55px;
+    height: 70px;
+    top: 25px;
+}
+
+.section .chinese-lantern .lantern-ring {
+    width: 70px;
+    height: 6px;
+    bottom: 85px;
+}
+
+.section .chinese-lantern .lantern-tassel {
+    width: 10px;
+    height: 35px;
+    bottom: -30px;
+}
+
+.chinese-lantern-section-1 {
+    top: 80px;
+    left: 3%;
+    animation-delay: 0.5s;
+}
+
+.chinese-lantern-section-2 {
+    top: 100px;
+    right: 3%;
+    animation-delay: 2s;
+    transform: scale(0.8);
+}
+
+.chinese-lantern-section-2 {
+    animation-name: lanternSwayReverse;
+}
+
+/* Адаптивность для фонарей */
+@media (max-width: 768px) {
+    .chinese-lantern {
+        width: 60px !important;
+        height: 90px !important;
+    }
+    
+    .chinese-lantern::after {
+        width: 50px !important;
+        height: 60px !important;
+    }
+    
+    .chinese-lantern .lantern-pattern {
+        width: 40px !important;
+        height: 50px !important;
+    }
+    
+    .chinese-lantern-section-1,
+    .chinese-lantern-section-2 {
+        display: none;
+    }
+    
+    .lantern-3 {
+        display: none;
+    }
+}
+
+/* Дополнительные проработанные качественные детали */
+
+/* Детализированные декоративные акценты для секций */
+.section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(249, 115, 22, 0.2) 20%, 
+        rgba(249, 115, 22, 0.4) 50%, 
+        rgba(249, 115, 22, 0.2) 80%, 
+        transparent 100%);
+    opacity: 0.3;
+    animation: sectionTopLine 4s ease-in-out infinite;
+}
+
+@keyframes sectionTopLine {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scaleX(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scaleX(1.1);
+    }
+}
+
+/* Детализированные эффекты для карточек контента */
+.content-card .card-shine {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(135deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.1) 45%, 
+        rgba(255, 255, 255, 0.2) 50%, 
+        rgba(255, 255, 255, 0.1) 55%, 
+        transparent 100%);
+    transform: rotate(45deg);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.content-card:hover .card-shine {
+    opacity: 1;
+    animation: cardShine 1.5s ease-in-out;
+}
+
+@keyframes cardShine {
+    0% {
+        transform: rotate(45deg) translateX(-100%);
+    }
+    100% {
+        transform: rotate(45deg) translateX(100%);
+    }
+}
+
+/* Детализированные декоративные элементы для навигации */
+.navbar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-1);
+    transition: width 0.6s ease;
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.4);
+}
+
+.navbar.scrolled::after {
+    width: 100%;
+}
+
+.nav-menu li::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--gradient-1);
+    border-radius: 1px;
+    transition: width 0.3s ease;
+    opacity: 0;
+}
+
+.nav-menu li:hover::after {
+    width: 80%;
+    opacity: 1;
+}
+
+/* Детализированные эффекты для кнопок */
+.btn-primary .btn-ripple {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease, opacity 0.6s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.btn-primary:active .btn-ripple {
+    width: 300px;
+    height: 300px;
+    opacity: 1;
+}
+
+/* Детализированные декоративные элементы для формы */
+.contact-form .form-decoration {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: var(--gradient-1);
+    border-radius: 2px;
+    opacity: 0.5;
+    animation: formDeco 3s ease-in-out infinite;
+}
+
+.contact-form .form-decoration::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -40px;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 2px;
+    background: var(--gradient-1);
+    border-radius: 1px;
+    opacity: 0.3;
+}
+
+.contact-form .form-decoration::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -40px;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 2px;
+    background: var(--gradient-1);
+    border-radius: 1px;
+    opacity: 0.3;
+}
+
+@keyframes formDeco {
+    0%, 100% {
+        width: 100px;
+        opacity: 0.5;
+    }
+    50% {
+        width: 120px;
+        opacity: 0.7;
+    }
+}
+
+/* Детализированные декоративные элементы для галереи */
+.gallery-grid::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(249, 115, 22, 0.3) 25%, 
+        rgba(249, 115, 22, 0.5) 50%, 
+        rgba(249, 115, 22, 0.3) 75%, 
+        transparent 100%);
+    border-radius: 2px;
+    opacity: 0.4;
+    animation: galleryTopLine 4s ease-in-out infinite;
+}
+
+.gallery-grid::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(249, 115, 22, 0.2) 30%, 
+        rgba(249, 115, 22, 0.4) 50%, 
+        rgba(249, 115, 22, 0.2) 70%, 
+        transparent 100%);
+    border-radius: 1px;
+    opacity: 0.3;
+}
+
+@keyframes galleryTopLine {
+    0%, 100% {
+        width: 250px;
+        opacity: 0.4;
+    }
+    50% {
+        width: 300px;
+        opacity: 0.6;
+    }
+}
+
+/* Детализированные эффекты для карточек инструментов */
+.tool-item .tool-corner {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle at top right, rgba(249, 115, 22, 0.1) 0%, transparent 70%);
+    border-radius: 0 16px 0 50px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.tool-item:hover .tool-corner {
+    opacity: 1;
+}
+
+/* Детализированные декоративные элементы для hero-секции */
+.hero::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.3) 20%, 
+        rgba(255, 255, 255, 0.5) 50%, 
+        rgba(255, 255, 255, 0.3) 80%, 
+        transparent 100%);
+    opacity: 0.4;
+    animation: heroBottomLine 3s ease-in-out infinite;
+}
+
+@keyframes heroBottomLine {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scaleX(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scaleX(1.05);
+    }
+}
+
+/* Детализированные эффекты для benefit-карточек */
+.benefit-item .benefit-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.benefit-item:hover .benefit-glow {
+    opacity: 1;
+}
+
+/* Детализированные эффекты для иконок карточек */
+.card-icon .icon-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.content-card:hover .icon-glow {
+    opacity: 1;
+    animation: iconGlowPulse 2s ease-in-out infinite;
+}
+
+@keyframes iconGlowPulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 0.8;
+    }
+}
+
+/* Детализированные декоративные элементы для списков */
+.tools-list::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(249, 115, 22, 0.2) 30%, 
+        rgba(249, 115, 22, 0.4) 50%, 
+        rgba(249, 115, 22, 0.2) 70%, 
+        transparent 100%);
+    border-radius: 1px;
+    opacity: 0.4;
+}
+
+/* Детализированные эффекты для контент-грида */
+.content-grid::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(249, 115, 22, 0.25) 25%, 
+        rgba(249, 115, 22, 0.4) 50%, 
+        rgba(249, 115, 22, 0.25) 75%, 
+        transparent 100%);
+    border-radius: 1px;
+    opacity: 0.5;
+    animation: contentGridLine 3s ease-in-out infinite;
+}
+
+@keyframes contentGridLine {
+    0%, 100% {
+        width: 200px;
+        opacity: 0.5;
+    }
+    50% {
+        width: 250px;
+        opacity: 0.7;
+    }
+}
+
+/* Детализированные эффекты для навигационного бренда */
+.nav-brand a .brand-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.nav-brand a:hover .brand-glow {
+    opacity: 1;
+}
+
+/* Детализированные декоративные элементы для подзаголовков */
+.hero-subtitle::before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 1px;
+    opacity: 0.5;
+}
+
+.hero-subtitle::after {
+    content: '';
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 1px;
+    opacity: 0.5;
+}
+
+/* Детализированные эффекты для заголовка hero */
+.hero-title::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.3) 30%, 
+        rgba(255, 255, 255, 0.5) 50%, 
+        rgba(255, 255, 255, 0.3) 70%, 
+        transparent 100%);
+    border-radius: 2px;
+    opacity: 0.4;
+    animation: heroTitleLine 3s ease-in-out infinite;
+}
+
+@keyframes heroTitleLine {
+    0%, 100% {
+        width: 100px;
+        opacity: 0.4;
+    }
+    50% {
+        width: 150px;
+        opacity: 0.6;
+    }
+}
+
+/* Детализированные эффекты для мобильного меню */
+.nav-toggle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.nav-toggle:hover::before {
+    opacity: 1;
+}
+
+/* Детализированные эффекты для секции-интро */
+.section-intro .intro-line {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(249, 115, 22, 0.2) 30%, 
+        rgba(249, 115, 22, 0.4) 50%, 
+        rgba(249, 115, 22, 0.2) 70%, 
+        transparent 100%);
+    border-radius: 1px;
+    opacity: 0.4;
+}
+

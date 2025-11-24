@@ -1,0 +1,37 @@
+# Конфигурация Netlify для сайта Кот Хрустя
+
+[build]
+  # Netlify будет искать файлы в корневой директории
+  publish = "."
+  # Команда сборки (не требуется для статического сайта)
+  command = ""
+
+# Перенаправления теперь в файле _redirects
+# Это позволяет правильно обрабатывать POST запросы от Netlify Forms
+# Файл _redirects имеет приоритет над redirects в netlify.toml
+
+# Заголовки безопасности
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Кэширование статических файлов
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
